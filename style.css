@@ -52,3 +52,23 @@ footer{text-align:center;padding:35px 8% 25px;background:#D1FFBF}footer .brand{j
 }
 .quiz-score { margin-left: auto; }
 .quiz-card #questionText { display: block; }
+
+
+/* Improve homepage hero text contrast */
+.hero .eyebrow,
+.hero h1,
+.hero h1 em,
+.hero-copy > p,
+.hero .text-link,
+.hero-note {
+  color: #FFFFFF !important;
+}
+
+.hero h1,
+.hero-copy > p,
+.hero .eyebrow,
+.hero .text-link,
+.hero-note {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
