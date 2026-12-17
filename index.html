@@ -106,10 +106,19 @@
 </section>
 
 <section class="section quiz-section" id="quiz">
-  <div class="quiz-intro"><span class="eyebrow">05 / LEARN AS YOU GO</span><h2>How much do you<br><em>know about haze?</em></h2><p>Try this quick question and test your haze-safety knowledge.</p></div>
-  <div class="quiz-card"><span class="quiz-tag">QUICK QUIZ · 1 QUESTION</span><h3>When the air quality is unhealthy, what is the safer choice for your young child?</h3>
-    <div class="quiz-options"><button class="quiz-option" data-correct="false">A. Continue outdoor play as usual.</button><button class="quiz-option" data-correct="true">B. Reduce outdoor activities and keep your child in cleaner indoor air.</button><button class="quiz-option" data-correct="false">C. Take your child outside during the afternoon.</button></div>
-    <p id="quizFeedback" class="quiz-feedback" aria-live="polite">Choose an answer to see the explanation.</p><button class="text-link" id="quizReset">Try again ↻</button>
+  <div class="quiz-intro"><span class="eyebrow">05 / LEARN AS YOU GO</span><h2>How much do you<br><em>know about haze?</em></h2><p>Answer five quick questions and learn how to protect your little ones during haze conditions.</p></div>
+  <div class="quiz-card" id="quizCard">
+    <div class="quiz-topline"><span class="quiz-tag" id="questionNumber">QUESTION 1 OF 5</span><span class="quiz-score" id="quizScore">SCORE: 0</span></div>
+    <div class="quiz-progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+    <h3 id="questionText"></h3>
+    <div class="quiz-options" id="quizOptions"></div>
+    <p id="quizFeedback" class="quiz-feedback" aria-live="polite">Choose an answer to see the explanation.</p>
+    <button class="quiz-next" id="nextQuestion" type="button" hidden>Next Question →</button>
+    <div class="quiz-result" id="quizResult" hidden>
+      <span class="quiz-tag">YOUR RESULT</span><h3>Quiz Completed!</h3>
+      <p class="quiz-final-score" id="finalScore"></p><p id="finalMessage"></p>
+      <button class="quiz-next" id="quizReset" type="button">Try Again ↻</button>
+    </div>
   </div>
 </section>
 <section class="final-cta"><div class="cta-cloud">☁</div><span class="eyebrow">A MESSAGE FOR EVERY CAREGIVER</span><h2>Protect little lungs.<br><em>Make every breath count.</em></h2><p>Stay aware of the air. Take action when haze occurs. Share reliable information with the people you care about.</p><a class="btn btn-light" href="#air">Check air quality ↑</a></section>
