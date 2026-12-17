@@ -1,6 +1,6 @@
 // Add your deployed Cloudflare Worker URL here.
 // Example: const AIR_API_BASE = "https://your-worker.your-account.workers.dev";
-const AIR_API_BASE = "";
+const AIR_API_BASE = "https://dont-haze-my-baby-api.joshuayixun.workers.dev";
 
 const menuToggle=document.getElementById('menuToggle'),mainNav=document.getElementById('mainNav');
 menuToggle.addEventListener('click',()=>{const open=mainNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));});
