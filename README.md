@@ -113,3 +113,22 @@ The Worker passes through the originating provider name returned in the WAQI res
 ## Safety note
 
 This is an awareness tool, not a medical device or medical advice. Readings can be delayed or unavailable and do not guarantee conditions at a specific home, school or childcare centre. Follow current public-health guidance and seek medical help for concerning symptoms.
+
+
+## Malaysia-wide interactive AQI map
+
+The website now includes an interactive Leaflet map centred on Malaysia. It displays the WAQI air-quality map overlay and lets visitors zoom from the national view into Peninsular Malaysia, Sabah and Sarawak. The WAQI map tiles are proxied through the same Cloudflare Worker, so the WAQI token is not placed in `script.js`.
+
+After replacing the website files in GitHub Pages:
+
+1. Open your Cloudflare Worker `dont-haze-my-baby-api`.
+2. Confirm the `WAQI_TOKEN` secret is configured under Settings → Variables and secrets.
+3. Open the Worker editor and replace its code with the updated `worker/index.js` from this package, then Deploy.
+4. The website's `script.js` is already configured to use `https://dont-haze-my-baby-api.joshuayixun.workers.dev`.
+5. Refresh the GitHub Pages website. The map should load with Malaysia in view; users can zoom in and toggle the live AQI layer.
+
+The map uses WAQI's `usepa-aqi` map tiles. The separate state selector continues to use the Worker `/api/air` endpoint. These readings use the WAQI / U.S. AQI scale, not Malaysia DOE's API scale.
+
+**Token security:** If your WAQI token has been shown in a screenshot, message, or public repository, generate a replacement token and update the Cloudflare `WAQI_TOKEN` secret. Never paste the token into `script.js` or commit it to GitHub.
+
+**Usage terms:** WAQI requires attribution to WAQI and the originating data provider. Its terms also require prior notification by email for public non-profit usage. Contact WAQI and confirm permission before publicly launching the campaign map.

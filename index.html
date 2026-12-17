@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Don't Haze My Baby — haze information and protection tips for parents and caregivers of young children in Malaysia." />
   <title>Don't Haze My Baby | Every Little Breath Matters</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -37,6 +38,28 @@
     <p>Choose a Malaysian state or area to find the nearest available monitoring station in the World Air Quality Index (WAQI) network.</p>
     <p class="small-warning">Readings depend on station coverage. The selected area's result may come from a nearby station, not a sensor in every town.</p>
   </div>
+
+  <div class="map-panel">
+    <div class="map-panel-heading">
+      <div>
+        <span class="mini-label">LIVE MONITORING STATIONS</span>
+        <h3>Explore air quality across Malaysia</h3>
+        <p>Start with the whole country, then zoom in to explore available monitoring stations around your area.</p>
+      </div>
+      <span class="source-tag">WAQI map layer</span>
+    </div>
+    <div id="airQualityMap" role="application" aria-label="Interactive map showing air quality monitoring stations across Malaysia">
+      <div class="map-loading" id="mapLoading">Loading the live air-quality map…</div>
+    </div>
+    <div class="map-legend">
+      <span><i class="legend-dot good"></i> Good</span>
+      <span><i class="legend-dot moderate"></i> Moderate</span>
+      <span><i class="legend-dot sensitive"></i> Unhealthy for sensitive groups</span>
+      <span><i class="legend-dot unhealthy"></i> Unhealthy or worse</span>
+    </div>
+    <p class="source-note">Map data: World Air Quality Index (WAQI). Map tiles show available monitoring data, not a precise boundary of haze concentration. Coverage varies by location. Map tiles refresh according to the provider's schedule.</p>
+  </div>
+
   <div class="live-dashboard">
     <div class="dashboard-head"><div><span class="mini-label">THIRD-PARTY LIVE DATA</span><h3>Malaysia air quality</h3></div><span class="live-pill"><i></i> WAQI</span></div>
     <label for="areaSelect">Choose a state / area</label>
@@ -106,19 +129,10 @@
 </section>
 
 <section class="section quiz-section" id="quiz">
-  <div class="quiz-intro"><span class="eyebrow">05 / LEARN AS YOU GO</span><h2>How much do you<br><em>know about haze?</em></h2><p>Answer five quick questions and learn how to protect your little ones during haze conditions.</p></div>
-  <div class="quiz-card" id="quizCard">
-    <div class="quiz-topline"><span class="quiz-tag" id="questionNumber">QUESTION 1 OF 5</span><span class="quiz-score" id="quizScore">SCORE: 0</span></div>
-    <div class="quiz-progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
-    <h3 id="questionText"></h3>
-    <div class="quiz-options" id="quizOptions"></div>
-    <p id="quizFeedback" class="quiz-feedback" aria-live="polite">Choose an answer to see the explanation.</p>
-    <button class="quiz-next" id="nextQuestion" type="button" hidden>Next Question →</button>
-    <div class="quiz-result" id="quizResult" hidden>
-      <span class="quiz-tag">YOUR RESULT</span><h3>Quiz Completed!</h3>
-      <p class="quiz-final-score" id="finalScore"></p><p id="finalMessage"></p>
-      <button class="quiz-next" id="quizReset" type="button">Try Again ↻</button>
-    </div>
+  <div class="quiz-intro"><span class="eyebrow">05 / LEARN AS YOU GO</span><h2>How much do you<br><em>know about haze?</em></h2><p>Try this quick question and test your haze-safety knowledge.</p></div>
+  <div class="quiz-card"><span class="quiz-tag">QUICK QUIZ · 1 QUESTION</span><h3>When the air quality is unhealthy, what is the safer choice for your young child?</h3>
+    <div class="quiz-options"><button class="quiz-option" data-correct="false">A. Continue outdoor play as usual.</button><button class="quiz-option" data-correct="true">B. Reduce outdoor activities and keep your child in cleaner indoor air.</button><button class="quiz-option" data-correct="false">C. Take your child outside during the afternoon.</button></div>
+    <p id="quizFeedback" class="quiz-feedback" aria-live="polite">Choose an answer to see the explanation.</p><button class="text-link" id="quizReset">Try again ↻</button>
   </div>
 </section>
 <section class="final-cta"><div class="cta-cloud">☁</div><span class="eyebrow">A MESSAGE FOR EVERY CAREGIVER</span><h2>Protect little lungs.<br><em>Make every breath count.</em></h2><p>Stay aware of the air. Take action when haze occurs. Share reliable information with the people you care about.</p><a class="btn btn-light" href="#air">Check air quality ↑</a></section>
@@ -130,6 +144,7 @@
   <small>This website is for public education, not medical diagnosis. Follow health-authority guidance and seek medical care for concerning symptoms.</small>
   <small class="copyright">© 2026 Don't Haze My Baby Campaign · YDP203</small>
 </footer>
-<script src="script.js?v=5quiz"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="script.js"></script>
 </body>
 </html>
