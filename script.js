@@ -139,15 +139,15 @@ const areaSelect=document.getElementById('areaSelect'),refreshButton=document.ge
 const aqiValue=document.getElementById('aqiValue'),aqiStatus=document.getElementById('aqiStatus'),stationName=document.getElementById('stationName'),readingTime=document.getElementById('readingTime'),dataMessage=document.getElementById('dataMessage');
 
 function classifyAQI(v){
-  if(v<=50)return{label:'Good',color:'#4b9b70',tip:'Air quality is generally satisfactory.'};
-  if(v<=100)return{label:'Moderate',color:'#b49a36',tip:'Unusually sensitive people may wish to limit prolonged outdoor exertion.'};
-  if(v<=150)return{label:'Unhealthy for Sensitive Groups',color:'#c47b37',tip:'Children and other sensitive groups should reduce prolonged outdoor exertion.'};
-  if(v<=200)return{label:'Unhealthy',color:'#c65d4e',tip:'Reduce outdoor exposure, especially for children.'};
-  if(v<=300)return{label:'Very Unhealthy',color:'#9162a0',tip:'Avoid outdoor exertion and follow local health advice.'};
-  return{label:'Hazardous',color:'#8b465b',tip:'Avoid outdoor exposure and follow health authority guidance.'};
+  if(v<=50)return{label:'Good',color:'#D1FFBF',tip:'Air quality is generally satisfactory.'};
+  if(v<=100)return{label:'Moderate',color:'#FFEE8C',tip:'Unusually sensitive people may wish to limit prolonged outdoor exertion.'};
+  if(v<=150)return{label:'Unhealthy for Sensitive Groups',color:'#FFEE8C',tip:'Children and other sensitive groups should reduce prolonged outdoor exertion.'};
+  if(v<=200)return{label:'Unhealthy',color:'#FFEE8C',tip:'Reduce outdoor exposure, especially for children.'};
+  if(v<=300)return{label:'Very Unhealthy',color:'#82C8E5',tip:'Avoid outdoor exertion and follow local health advice.'};
+  return{label:'Hazardous',color:'#82C8E5',tip:'Avoid outdoor exposure and follow health authority guidance.'};
 }
 function unavailable(message){
-  aqiValue.textContent='—';aqiValue.style.color='#8b9b9b';aqiStatus.textContent='Live reading unavailable';
+  aqiValue.textContent='—';aqiValue.style.color='#82C8E5';aqiStatus.textContent='Live reading unavailable';
   stationName.textContent=message||'No nearby station returned a current reading.';
   readingTime.textContent='Try again later.';
 }
