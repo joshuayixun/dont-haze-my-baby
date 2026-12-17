@@ -38,3 +38,17 @@ footer{text-align:center;padding:35px 8% 25px;background:#f7faf8}footer .brand{j
 .quiz-result .quiz-final-score{font:500 30px 'Playfair Display';color:var(--navy);margin:10px 0}
 [hidden]{display:none!important}
 @media(max-width:650px){.quiz-topline{align-items:flex-start}.quiz-card h3{font-size:22px}.quiz-option{font-size:12px;padding:14px}}
+
+/* Quiz header alignment safeguard */
+.quiz-topline {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: nowrap;
+}
+.quiz-tag, .quiz-score {
+  font-size: 10px !important;
+  line-height: 1.4;
+}
+.quiz-score { margin-left: auto; }
+.quiz-card #questionText { display: block; }
