@@ -45,7 +45,7 @@ footer{text-align:center;padding:35px 8% 25px;background:#f7faf8}footer .brand{j
 }
 .hero-art {
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 1 / 1;
     overflow: hidden;
     border-radius: 24px;
 }
