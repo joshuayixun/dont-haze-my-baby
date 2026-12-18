@@ -34,3 +34,8 @@ footer{text-align:center;padding:35px 8% 25px;background:#f7faf8}footer .brand{j
     object-fit: cover;
     flex-shrink: 0;
 }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
