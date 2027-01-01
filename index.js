@@ -43,6 +43,28 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === "OPTIONS") return json({ok:true});
+    // Proxy WAQI map tiles so the API token is not exposed in browser code.
+    const tileMatch = url.pathname.match(/^\/api\/map-tiles\/(\d+)\/(\d+)\/(\d+)\.png$/);
+    if (tileMatch && request.method === "GET") {
+      if (!env.WAQI_TOKEN) return new Response("WAQI_TOKEN is not configured", {status: 503});
+      const [, z, x, y] = tileMatch;
+      const tileUrl = `https://tiles.aqicn.org/tiles/usepa-aqi/${z}/${x}/${y}.png?token=${encodeURIComponent(env.WAQI_TOKEN || "")}`;
+      try {
+        const upstreamTile = await fetch(tileUrl, {headers: {"accept": "image/png"}});
+        if (!upstreamTile.ok) return new Response("Map tile unavailable", {status: upstreamTile.status});
+        return new Response(upstreamTile.body, {
+          status: 200,
+          headers: {
+            "content-type": "image/png",
+            "cache-control": "public, max-age=900",
+            "access-control-allow-origin": "*"
+          }
+        });
+      } catch (error) {
+        return new Response("Map tile request failed", {status: 502});
+      }
+    }
+
     if (url.pathname !== "/api/air") return json({error:"Not found"},404);
     if (request.method !== "GET") return json({error:"Method not allowed"},405);
     if (!env.WAQI_TOKEN) return json({error:"Server setup incomplete: WAQI_TOKEN is not configured."},503);
