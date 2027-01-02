@@ -136,7 +136,7 @@ footer{text-align:center;padding:35px 8% 25px;background:#f7faf8}footer .brand{j
 }
 
 
-/* Floating quick section navigation */
+/* Floating quick section navigation — labels stay visible beside each dot */
 html { scroll-behavior: smooth; }
 #home, #air, #protect, #risks, #checklist, #quiz { scroll-margin-top: 88px; }
 .floating-nav {
@@ -147,23 +147,24 @@ html { scroll-behavior: smooth; }
   transform: translateY(-50%);
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 9px 8px;
+  gap: 10px;
+  padding: 12px 11px;
   border: 1px solid rgba(24,62,74,.10);
-  border-radius: 999px;
-  background: rgba(255,255,255,.92);
+  border-radius: 22px;
+  background: rgba(255,255,255,.95);
   box-shadow: 0 8px 28px rgba(24,62,74,.13);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transition: padding .22s ease, background .22s ease;
 }
-.floating-nav-panel { display: flex; flex-direction: column; align-items: center; gap: 13px; }
+.floating-nav-panel { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
 .floating-nav-link {
-  position: relative; display: grid; place-items: center; width: 20px; height: 20px;
+  display: flex; flex-direction: row-reverse; align-items: center; justify-content: flex-start;
+  gap: 10px; min-width: 132px; min-height: 22px;
   text-decoration: none; outline-offset: 4px;
 }
 .floating-nav-dot {
-  width: 8px; height: 8px; border-radius: 50%; background: #c5d3cf;
+  display: block; flex: 0 0 9px; width: 9px; height: 9px; border-radius: 50%; background: #c5d3cf;
   border: 1px solid #91aaa2; transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
 }
 .floating-nav-link:hover .floating-nav-dot, .floating-nav-link:focus-visible .floating-nav-dot, .floating-nav-link.is-active .floating-nav-dot {
@@ -171,29 +172,33 @@ html { scroll-behavior: smooth; }
   box-shadow: 0 0 0 4px rgba(52,127,120,.12);
 }
 .floating-nav-label {
-  position: absolute; right: 29px; top: 50%; transform: translate(5px,-50%);
-  padding: 7px 10px; border-radius: 7px; background: #183e4a; color: #fff;
-  font: 500 11px 'DM Sans', sans-serif; white-space: nowrap; opacity: 0; visibility: hidden;
-  pointer-events: none; transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+  position: static; display: block; flex: 1; padding: 0; margin: 0;
+  color: #31545a; background: transparent; border-radius: 0;
+  font: 500 10.5px/1.35 'DM Sans', sans-serif; letter-spacing: .05px;
+  text-align: right; white-space: nowrap; opacity: 1; visibility: visible;
+  pointer-events: none; transform: none;
 }
-.floating-nav-link:hover .floating-nav-label, .floating-nav-link:focus-visible .floating-nav-label {
-  opacity: 1; visibility: visible; transform: translate(0,-50%);
-}
+.floating-nav-link.is-active .floating-nav-label { color: var(--teal, #347f78); font-weight: 700; }
 .floating-nav-toggle {
   width: 23px; height: 23px; padding: 0; display: grid; place-items: center;
   border: 0; border-radius: 50%; background: #edf4f1; color: #315e59;
   font: 500 18px/1 'DM Sans', sans-serif; cursor: pointer; flex: 0 0 auto;
 }
 .floating-nav-toggle:hover { background: #dcebe5; }
-.floating-nav.is-collapsed { padding: 8px; background: rgba(255,255,255,.96); }
+.floating-nav.is-collapsed { padding: 8px; background: rgba(255,255,255,.96); border-radius: 50%; }
 .floating-nav.is-collapsed .floating-nav-panel { display: none; }
 .floating-nav.is-collapsed .floating-nav-toggle { width: 30px; height: 30px; font-size: 23px; }
 @media (max-width: 650px) {
-  .floating-nav { right: 8px; padding: 8px 6px; gap: 5px; }
-  .floating-nav-panel { gap: 11px; }
-  .floating-nav-link { width: 18px; height: 18px; }
-  .floating-nav-label { right: 26px; font-size: 10px; }
+  .floating-nav { right: 7px; padding: 9px 7px; gap: 6px; }
+  .floating-nav-panel { gap: 10px; }
+  .floating-nav-link { min-width: 112px; min-height: 20px; gap: 8px; }
+  .floating-nav-label { font-size: 9px; }
   .floating-nav-toggle { width: 21px; height: 21px; }
+}
+@media (max-width: 390px) {
+  .floating-nav { right: 5px; padding: 7px 5px; gap: 4px; }
+  .floating-nav-link { min-width: 102px; }
+  .floating-nav-label { font-size: 8.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
