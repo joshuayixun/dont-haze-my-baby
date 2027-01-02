@@ -176,6 +176,22 @@
   <small>This website is for public education, not medical diagnosis. Follow health-authority guidance and seek medical care for concerning symptoms.</small>
   <small class="copyright">© 2026 Don't Haze My Baby Campaign · YDP203</small>
 </footer>
+
+<!-- Floating quick navigation -->
+<aside class="floating-nav" id="floatingNav" aria-label="Quick section navigation">
+  <button class="floating-nav-toggle" id="floatingNavToggle" type="button" aria-label="Hide quick navigation" aria-expanded="true" title="Hide quick navigation">
+    <span class="floating-nav-toggle-icon" aria-hidden="true">×</span>
+  </button>
+  <nav class="floating-nav-panel" aria-label="Jump to a section">
+    <a class="floating-nav-link is-active" href="#home" aria-label="Home" data-label="Home"><span class="floating-nav-dot"></span><span class="floating-nav-label">Home</span></a>
+    <a class="floating-nav-link" href="#air" aria-label="Live Air Quality" data-label="Live Air Quality"><span class="floating-nav-dot"></span><span class="floating-nav-label">Live Air Quality</span></a>
+    <a class="floating-nav-link" href="#protect" aria-label="Protection" data-label="Protection"><span class="floating-nav-dot"></span><span class="floating-nav-label">Protection</span></a>
+    <a class="floating-nav-link" href="#risks" aria-label="Know the Risks" data-label="Know the Risks"><span class="floating-nav-dot"></span><span class="floating-nav-label">Know the Risks</span></a>
+    <a class="floating-nav-link" href="#checklist" aria-label="Daily Checklist" data-label="Daily Checklist"><span class="floating-nav-dot"></span><span class="floating-nav-label">Daily Checklist</span></a>
+    <a class="floating-nav-link" href="#quiz" aria-label="Quiz" data-label="Quiz"><span class="floating-nav-dot"></span><span class="floating-nav-label">Quiz</span></a>
+  </nav>
+</aside>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="script.js"></script>
 
@@ -217,5 +233,47 @@
   showSlide(0);
 })();
 </script>
+
+<script>
+(() => {
+  const widget = document.getElementById('floatingNav');
+  const toggle = document.getElementById('floatingNavToggle');
+  if (!widget || !toggle) return;
+  const links = [...widget.querySelectorAll('.floating-nav-link')];
+  const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+
+  toggle.addEventListener('click', () => {
+    const isCollapsed = widget.classList.toggle('is-collapsed');
+    toggle.setAttribute('aria-expanded', String(!isCollapsed));
+    toggle.setAttribute('aria-label', isCollapsed ? 'Show quick navigation' : 'Hide quick navigation');
+    toggle.title = isCollapsed ? 'Show quick navigation' : 'Hide quick navigation';
+    toggle.querySelector('.floating-nav-toggle-icon').textContent = isCollapsed ? '‹' : '×';
+  });
+
+  links.forEach(link => link.addEventListener('click', event => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (history.replaceState) history.replaceState(null, '', link.getAttribute('href'));
+  }));
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      links.forEach(link => {
+        const active = link.getAttribute('href') === '#' + visible.target.id;
+        link.classList.toggle('is-active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-25% 0px -55% 0px', threshold: [0, .1, .25, .5] });
+    sections.forEach(section => observer.observe(section));
+  }
+})();
+</script>
+
 </body>
 </html>
