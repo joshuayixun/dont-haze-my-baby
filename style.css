@@ -147,8 +147,8 @@ html { scroll-behavior: smooth; }
   transform: translateY(-50%);
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 11px;
+  gap: 4px;
+  padding: 12px 9px;
   border: 1px solid rgba(24,62,74,.10);
   border-radius: 22px;
   background: rgba(255,255,255,.95);
@@ -189,14 +189,14 @@ html { scroll-behavior: smooth; }
 .floating-nav.is-collapsed .floating-nav-panel { display: none; }
 .floating-nav.is-collapsed .floating-nav-toggle { width: 30px; height: 30px; font-size: 23px; }
 @media (max-width: 650px) {
-  .floating-nav { right: 7px; padding: 9px 7px; gap: 6px; }
+  .floating-nav { right: 7px; padding: 9px 6px; gap: 3px; }
   .floating-nav-panel { gap: 10px; }
   .floating-nav-link { min-width: 112px; min-height: 20px; gap: 8px; }
   .floating-nav-label { font-size: 9px; }
   .floating-nav-toggle { width: 21px; height: 21px; }
 }
 @media (max-width: 390px) {
-  .floating-nav { right: 5px; padding: 7px 5px; gap: 4px; }
+  .floating-nav { right: 5px; padding: 7px 5px; gap: 2px; }
   .floating-nav-link { min-width: 102px; }
   .floating-nav-label { font-size: 8.5px; }
 }
