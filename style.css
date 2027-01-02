@@ -256,3 +256,29 @@ html { scroll-behavior: smooth; }
     height: 360px;
   }
 }
+
+
+/* Parent-and-child illustration in the Quiz introduction */
+.quiz-parent-illustration {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 5 / 4;
+  height: auto;
+  object-fit: cover;
+  object-position: center 48%;
+  border-radius: 10px;
+  margin: 20px 0 14px;
+}
+.quiz-intro .quiz-audience {
+  margin-top: 0;
+  padding-left: 14px;
+  border-left: 3px solid #b9d7c9;
+  font-size: 11px;
+}
+@media (max-width: 650px) {
+  .quiz-parent-illustration {
+    max-width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+}

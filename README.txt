@@ -1,18 +1,14 @@
-DON'T HAZE MY BABY - PROTECTION PHOTO FIX
+DON'T HAZE MY BABY - QUIZ ILLUSTRATION UPDATE
 
-This package contains index.html and style.css with the four Protection card images already referenced.
+Files included:
+- index.html
+- style.css
+- images/quiz-parent-child.webp
 
-IMPORTANT: Upload the FILES INSIDE this folder to the ROOT of your GitHub Pages repository.
-Do not upload the outer folder itself.
+Upload instructions:
+1. Replace the root index.html and style.css in your GitHub repository with these files.
+2. Upload images/quiz-parent-child.webp into your existing root images folder.
+3. Keep your existing script.js, worker folder, and all other images.
+4. Commit the changes and hard-refresh the website.
 
-1. Replace the existing root index.html with this index.html (keep the filename exactly index.html).
-2. Replace the existing root style.css with this style.css (keep the filename exactly style.css).
-3. Open your existing images folder in GitHub and upload the 7 image files from this package's images folder into it. Do not delete your other images.
-4. Commit changes.
-5. Open https://joshuayixun.github.io/dont-haze-my-baby/ and hard refresh (Ctrl+Shift+R on desktop). On iPad Safari, close the tab and reopen the site, or clear website data if cached.
-
-The four Protection card images are:
-- stay-indoors.jpeg
-- keep-indoor-air-clean.jpeg
-- practise-good-hygiene.jpeg
-- watch-for-symptoms.jpeg
+The existing quiz button and Google Forms link are preserved.
