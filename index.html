@@ -254,7 +254,10 @@
     const target = document.querySelector(link.getAttribute('href'));
     if (!target) return;
     event.preventDefault();
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const header = document.querySelector('.site-header');
+    const headerHeight = header ? header.getBoundingClientRect().height : 0;
+    const targetTop = target.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: Math.max(0, targetTop - headerHeight - 12), behavior: 'smooth' });
     if (history.replaceState) history.replaceState(null, '', link.getAttribute('href'));
   }));
 
