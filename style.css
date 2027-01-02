@@ -62,3 +62,75 @@ footer{text-align:center;padding:35px 8% 25px;background:#f7faf8}footer .brand{j
         justify-self: center;
     }
 }
+
+
+/* Three-image Instagram carousel in the homepage hero */
+.hero-art.hero-carousel {
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  justify-self: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #eef5f1;
+  box-shadow: 0 14px 38px rgba(24, 62, 74, 0.10);
+  touch-action: pan-y;
+}
+.hero-carousel-track, .hero-carousel .hero-slide {
+  width: 100%;
+  height: 100%;
+}
+.hero-carousel-track { position: relative; }
+.hero-carousel .hero-slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity .35s ease;
+  border-radius: 0;
+}
+.hero-carousel .hero-slide.is-active { opacity: 1; z-index: 1; }
+.hero-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.9);
+  color: var(--navy);
+  font-size: 19px;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0,0,0,.12);
+}
+.hero-carousel-prev { left: 12px; }
+.hero-carousel-next { right: 12px; }
+.hero-carousel-arrow:hover { background: #fff; color: var(--teal); }
+.hero-carousel-dots {
+  position: absolute;
+  z-index: 4;
+  bottom: 13px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.hero-carousel-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 1px solid rgba(24,62,74,.6);
+  border-radius: 50%;
+  background: rgba(255,255,255,.75);
+  cursor: pointer;
+}
+.hero-carousel-dot.is-active { background: var(--teal); border-color: var(--teal); transform: scale(1.2); }
+@media (max-width: 650px) {
+  .hero-art.hero-carousel { max-width: 340px; width: 100%; aspect-ratio: 4 / 5; height: auto; justify-self: center; }
+}

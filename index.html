@@ -27,8 +27,19 @@
     <div class="hero-actions"><a class="btn btn-primary" href="#air">Check air quality <span>→</span></a><a class="text-link" href="#protect">Explore protection tips</a><a class="btn btn-quiz" href="#quiz">Take the Quiz <span aria-hidden="true">→</span></a></div>
     <div class="hero-note"><span class="pulse"></span> Made for parents and caregivers of children aged 4 and below.</div>
   </div>
-  <div class="hero-art">
-    <img src="./images/hero-family.jpg" alt="Parent protecting a young child from haze">
+  <div class="hero-art hero-carousel" aria-label="Don't Haze My Baby campaign Instagram posts">
+    <div class="hero-carousel-track">
+      <img class="hero-slide is-active" src="./images/quiz-carousel/slide-1.png" alt="Don't Haze My Baby campaign post 1" loading="eager">
+      <img class="hero-slide" src="./images/quiz-carousel/slide-2.png" alt="Don't Haze My Baby campaign post 2" loading="lazy">
+      <img class="hero-slide" src="./images/quiz-carousel/slide-3.png" alt="Don't Haze My Baby campaign post 3" loading="lazy">
+    </div>
+    <button class="hero-carousel-arrow hero-carousel-prev" type="button" aria-label="Previous image">&#10094;</button>
+    <button class="hero-carousel-arrow hero-carousel-next" type="button" aria-label="Next image">&#10095;</button>
+    <div class="hero-carousel-dots" role="group" aria-label="Choose a campaign image">
+      <button class="hero-carousel-dot is-active" type="button" aria-label="Show image 1" aria-pressed="true"></button>
+      <button class="hero-carousel-dot" type="button" aria-label="Show image 2" aria-pressed="false"></button>
+      <button class="hero-carousel-dot" type="button" aria-label="Show image 3" aria-pressed="false"></button>
+    </div>
   </div>
 </section>
 
@@ -167,5 +178,44 @@
 </footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="script.js"></script>
+
+<script>
+(() => {
+  const carousel = document.querySelector('.hero-carousel');
+  if (!carousel) return;
+  const slides = [...carousel.querySelectorAll('.hero-slide')];
+  const dots = [...carousel.querySelectorAll('.hero-carousel-dot')];
+  const previous = carousel.querySelector('.hero-carousel-prev');
+  const next = carousel.querySelector('.hero-carousel-next');
+  let current = 0;
+  let touchStartX = 0;
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const active = i === current;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', String(!active));
+    });
+    dots.forEach((dot, i) => {
+      const active = i === current;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-pressed', String(active));
+    });
+  }
+  previous.addEventListener('click', () => showSlide(current - 1));
+  next.addEventListener('click', () => showSlide(current + 1));
+  dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
+  carousel.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].clientX; }, {passive:true});
+  carousel.addEventListener('touchend', event => {
+    const delta = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(delta) > 45) showSlide(current + (delta < 0 ? 1 : -1));
+  }, {passive:true});
+  carousel.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') showSlide(current - 1);
+    if (event.key === 'ArrowRight') showSlide(current + 1);
+  });
+  showSlide(0);
+})();
+</script>
 </body>
 </html>
