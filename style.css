@@ -73,9 +73,10 @@ footer{text-align:center;padding:35px 8% 25px;background:#f7faf8}footer .brand{j
   justify-self: center;
   position: relative;
   overflow: hidden;
-  border-radius: 22px;
-  background: #eef5f1;
-  box-shadow: 0 14px 38px rgba(24, 62, 74, 0.10);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   touch-action: pan-y;
 }
 .hero-carousel-track, .hero-carousel .hero-slide {
