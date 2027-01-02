@@ -1,7 +1,10 @@
-DON'T HAZE MY BABY — FLOATING QUICK NAVIGATION
+Don't Haze My Baby - Side-by-side Air Quality Layout
 
-Included: index.html, style.css, and images/slide-1.png through slide-3.png.
+This update places the Malaysia WAQI map in the left half of the Air Quality section and the live AQI dashboard plus AQI scale in the right half on desktop and tablet screens wider than 760px.
+On smaller screens, the sections stack vertically for readability.
 
-Upload/replace index.html and style.css in the GitHub repository root. Upload the three slide images into the existing images folder (do not delete logo.png or other existing images). Keep your existing script.js and worker files.
+Upload/replace these files in the GitHub repository root:
+- index.html
+- style.css
 
-The floating navigation stays on the right side, highlights the current section, jumps smoothly to Home / Live Air Quality / Protection / Know the Risks / Daily Checklist / Quiz, and can be collapsed with the × button. Click ‹ to reopen it.
+Keep your existing script.js, worker folder, and images folder. The existing map and AQI API functionality are retained.

@@ -205,3 +205,54 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
   .floating-nav, .floating-nav-dot, .floating-nav-label { transition: none; }
 }
+
+/* Air quality section: map and live reading side by side */
+@media (min-width: 761px) {
+  .air-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 26px;
+    row-gap: 22px;
+  }
+  .air-section > .section-heading {
+    grid-column: 1 / -1;
+    max-width: 760px;
+  }
+  .air-section > .map-panel {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+    min-width: 0;
+    margin: 0;
+  }
+  .air-section > .live-dashboard {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+  }
+  .air-section > .api-guide {
+    grid-column: 2;
+    grid-row: 3;
+    padding: 0 25px 10px;
+  }
+  #airQualityMap {
+    height: 470px;
+  }
+}
+@media (max-width: 760px) {
+  .air-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .air-section > .section-heading,
+  .air-section > .map-panel,
+  .air-section > .live-dashboard,
+  .air-section > .api-guide {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  #airQualityMap {
+    height: 360px;
+  }
+}
